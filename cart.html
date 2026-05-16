@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cart | ADEY DELIVERY</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="cart.js" defer></script> <!-- Change script to cart.js -->
+  <script src="api.js" defer></script>
+
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="nav"> 
+    <div class="logo">
+    <a href="index.html"><img src="image/ADEYY.jpg" alt="website logo" > </a>
+
+</div>
+    <div class="nav-link">
+    <ul class="unorder">
+       <li><a href="index.html">Home</a></li>
+      <li><a href="menu.html">Menu</a></li>  
+      <li><a href="cart.html">Cart</a></li>
+      <li><a href="checkout.html">Checkout</a></li>  
+    </ul>
+    <div class="button">
+        <ul>
+      <li><a href="login.html">Login</a></li>  
+      <li> <a href="register.html">Register</a></li>  <!-- FIXED: added .html -->
+      </ul>
+    </ul>
+    </div>
+</div>
+</div>
+
+<!-- CART PAGE -->
+<section class="cart-page">
+  <h1>Your Cart</h1>
+  
+  <!-- Empty cart message (hidden by default) -->
+  <div id="empty-cart-message" class="empty-cart-message" style="display: none;">
+    <h2>Your cart is empty 🛒</h2>
+    <p>Looks like you haven't added any items yet.</p>
+    <a href="menu.html" class="browse-btn">Browse Menu</a>
+  </div>
+
+  <div class="cart-layout" id="cart-layout" style="display: none;">
+
+    <!-- CART ITEMS -->
+    <div id="cart-items" class="cart-items">
+      <!-- Items injected by JS -->
+    </div>
+
+    <!-- SUMMARY -->
+    <div class="cart-summary">
+      <h2>Order Summary</h2>
+      <div class="summary-detail">
+        <span>Subtotal</span>
+        <span id="cart-total">0 ETB</span>
+      </div>
+      <div class="summary-detail">
+        <span>Delivery Fee</span>
+        <span>50 ETB</span>
+      </div>
+      <hr>
+      <div class="summary-total">
+        <span>Total</span>
+        <span id="grand-total">0 ETB</span>
+      </div>
+      <a href="checkout.html" class="checkout-btn">Proceed to Checkout</a>
+      <a href="menu.html" class="continue-btn">Continue Shopping</a>
+    </div>
+
+  </div>
+</section>
+
+</body>
+</html>

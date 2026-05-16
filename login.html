@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login | ADEY DELIVERY</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="login.js" defer></script>
+</head>
+<body>
+<div class="nav"> 
+    <div class="logo">
+    <a href="index.html"><img src="image/ADEYY.jpg" alt="website logo" > </a>
+
+</div>
+    <div class="nav-link">
+    <ul class="unorder">
+         <li><a href="index.html">Home</a></li>
+      <li><a href="menu.html">Menu</a></li>  
+      <li><a href="cart.html">Cart</a></li>
+      <li><a href="checkout.html">Checkout</a></li>  
+    </ul>
+    <div class="button">
+        <ul>
+      <li><a href="login.html">Login</a></li>  
+      <li> <a href="register.html">Register</a></li>  <!-- FIXED: added .html -->
+      </ul>
+    </ul>
+    </div>
+</div>
+</div>
+
+<!-- LOGIN PAGE -->
+<section class="auth-page">
+  <div class="auth-container">
+    
+    <!-- Left side - Illustration -->
+    <div class="auth-illustration">
+      <div class="illustration-content">
+        <h1>Welcome Back!</h1>
+        <p>Login to access your account and enjoy faster checkout.</p>
+        <div class="benefits">
+          <div class="benefit">
+            <span>✓</span>
+            <p>Track your orders</p>
+          </div>
+          <div class="benefit">
+            <span>✓</span>
+            <p>Save delivery addresses</p>
+          </div>
+          <div class="benefit">
+            <span>✓</span>
+            <p>View order history</p>
+          </div>
+          <div class="benefit">
+            <span>✓</span>
+            <p>Get exclusive offers</p>
+          </div>
+        </div>
+      </div>
+    
+    </div>
+
+    <!-- Right side - Login Form -->
+    <div class="auth-form">
+      <div class="form-header">
+        <h2>Login to Your Account</h2>
+        <p>Enter your credentials to continue</p>
+      </div>
+
+      <form id="login-form" class="auth-form-content">
+        
+        <!-- Social Login Options -->
+        <div class="social-login">
+          <button type="button" class="social-btn google-btn">
+            <img src="https://www.google.com/favicon.ico" alt="Google">
+            <span>Continue with Google</span>
+          </button>
+          <button type="button" class="social-btn facebook-btn">
+            <img src="https://www.facebook.com/favicon.ico" alt="Facebook">
+            <span>Continue with Facebook</span>
+          </button>
+        </div>
+
+        <div class="divider">
+          <span>or login with email</span>
+        </div>
+
+        <!-- Email Field -->
+        <div class="form-group">
+          <label for="login-email">Email Address *</label>
+          <div class="input-with-icon">
+            <span class="input-icon">✉️</span>
+            <input type="email" id="login-email" name="email" placeholder="you@example.com" required>
+          </div>
+          <div class="error-message" id="email-error"></div>
+        </div>
+
+        <!-- Password Field -->
+        <div class="form-group">
+          <div class="label-row">
+            <label for="login-password">Password *</label>
+            <a href="forgot-password.html" class="forgot-link">Forgot Password?</a>
+          </div>
+          <div class="input-with-icon">
+            <span class="input-icon">🔒</span>
+            <input type="password" id="login-password" name="password" placeholder="Enter your password" required>
+            <button type="button" class="toggle-password" id="toggle-password">👁️</button>
+          </div>
+          <div class="error-message" id="password-error"></div>
+        </div>
+
+        <!-- Remember Me -->
+        <div class="form-group checkbox-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="remember-me" name="remember-me">
+            <span>Remember me for 30 days</span>
+          </label>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="submit-btn" id="login-submit">
+          <span id="login-text">Login</span>
+          <span id="login-loading" class="loading-spinner" style="display: none;"></span>
+        </button>
+
+        <!-- Signup Link -->
+        <div class="auth-footer">
+          <p>Don't have an account? <a href="register.html">Sign up here</a></p>
+        </div>
+
+      </form>
+    </div>
+
+  </div>
+</section>
+
+<!-- LOGIN SUCCESS MODAL -->
+<div id="login-success-modal" class="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>Login Successful! 🎉</h2>
+      <button class="close-modal">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="success-message">
+        <div class="success-icon">✓</div>
+        <h3>Welcome back!</h3>
+        <p>You have successfully logged in to your ADEY DELIVERY account.</p>
+        <div class="user-info">
+          <p><strong>Redirecting to homepage in <span id="countdown">3</span> seconds...</strong></p>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <a href="index.html" class="home-btn">Go to Homepage Now</a>
+      <a href="menu.html" class="continue-btn">Browse Menu</a>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

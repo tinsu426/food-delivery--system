@@ -1,0 +1,181 @@
+<html>
+    <head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="css/style.css">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADEY DELIVERY</title>
+    <link rel="icon" href="image/ADEYY.jpg" type="image/png" sizes="64x64">
+<link rel="icon" type="image/png" sizes="16x16" href="image/ADEYY.jpg">
+    <link rel="icon" type="image/png" sizes="32x32" href="image/ADEYY.jpg">
+    <link rel="icon" type="image/png" sizes="64x64" href="image/ADEYY.jpg">
+    <script src="menu.js" defer></script>
+    <script src="api.js" defer></script>
+</head>
+    <body>
+        <div class="nav"> 
+    <div class="logo">
+    <a href="index.html"><img src="image/ADEYY.jpg" alt="website logo" > </a>
+
+</div>
+    <div class="nav-link">
+    <ul class="unorder">
+      <li><a href="menu.html">Menu</a></li>  
+      <li><a href="cart.html">Cart</a></li>
+      <li><a href="checkout.html">Checkout</a></li>  
+    </ul>
+    <div class="button">
+        <ul>
+      <li><a href="login.html">Login</a></li>  
+      <li> <a href="register.html">Register</a></li>  
+      </ul>
+    </div>
+</div>
+</div>
+<section class="menu-categories">
+  <button class="category-btn active">All</button>
+  <button class="category-btn">Fast Food</button>
+  <button class="category-btn">Traditional</button>
+  <button class="category-btn">Desserts</button>
+</section>
+
+<section class="food-menu">
+  <h4>Food Menu</h4>
+  <p4>Browse popular meals and order from nearby restaurants</p4>
+
+  <div class="menu-cards">
+
+    <div class="menu-card" data-category="Traditional">
+      <img src="image/Doro-Wat-.jpg">
+      <h1>Doro-Wat</h1>
+      <p>400 ETB</p>
+      <button onclick="addToCart('Doro wat',400)">Add to Cart</button>
+    </div>
+
+    <div class="menu-card" data-category="Traditional">
+      <img src="image/Chechebsa-Ethiopian-Torn-Flatbread-Breakfast-5-of-7.jpg">
+      <h1>Chechebsa</h1>
+      <p>80 ETB</p>
+      <button onclick="addToCart('Chechebsa',80)">Add to Cart</button>
+    </div>
+
+    <div class="menu-card" data-category="Traditional">
+      <img src="image/kitfo.jpg">
+      <h1>Kitfo</h1>
+      <p>850 ETB</p>
+      <button onclick="addToCart('Kitfo',850)">Add to Cart</button>
+    </div>
+
+    <div class="menu-card" data-category="Traditional">
+      <img src="image/Shiro-Wat.jpg.webp">
+      <h1>Shiro-Wat</h1>
+      <p>120 ETB</p>
+      <button onclick="addToCart('Shiro Wat',120)">Add to Cart</button>
+    </div>
+
+    <div class="menu-card" data-category="Traditional">
+      <img src="image/atikilet (9).jpeg">
+      <h1>Atikilet</h1>
+      <p>120 ETB</p>
+      <button onclick="addToCart('Atikilet',120)">Add to Cart</button>
+    </div>
+
+    <div class="menu-card" data-category="Fast Food">
+      <img src="image/pizza.jpeg">
+      <h1>Pizza</h1>
+      <p>300 ETB</p>
+      <button onclick="addToCart('Pizza',300)">Add to Cart</button>
+    </div>
+
+    <div class="menu-card" data-category="Fast Food">
+      <img src="image/burger.webp">
+      <h1>Burger</h1>
+      <p>500 ETB</p>
+      <button onclick="addToCart('Burger',500)">Add to Cart</button>
+    </div>
+
+    <div class="menu-card" data-category="Fast Food">
+      <img src="image/Sandwich.jpg">
+      <h1>Sandwich</h1>
+      <p>600 ETB</p>
+      <button onclick="addToCart('Sandwich',600)">Add to Cart</button>
+    </div>
+
+    <div class="menu-card" data-category="Fast Food">
+      <img src="image/ፍሬንች ፍራይስ .jpg">
+      <h1>frnch frace </h1>
+      <p>600 ETB</p>
+      <button onclick="addToCart('ፍሬንች ፍራይስ',600)">Add to Cart</button>
+    </div>
+
+    <div class="menu-card" data-category="Fast Food">
+      <img src="image/chicken.jpg">
+      <h1>Fried Chicken</h1>
+      <p>600 ETB</p>
+      <button onclick="addToCart('Fried Chicken',600)">Add to Cart</button>
+    </div>
+
+    <div class="menu-card" data-category="Desserts">
+      <img src="image/sweet-bread2.jpeg" style="width:200px;height:120px;">
+      <h1>Sweet Bread</h1>
+      <p>200 ETB</p>
+      <button onclick="addToCart('Sweet Bread',200)">Add to Cart</button>
+    </div>
+
+    <div class="menu-card" data-category="Desserts">
+      <img src="image/Baklava.png">
+      <h1>Baklava</h1>
+      <p>600 ETB</p>
+      <button onclick="addToCart('Baklava',600)">Add to Cart</button>
+    </div>
+
+    <div class="menu-card" data-category="Desserts">
+      <img src="image/Chocolate-Cake.jpeg" style="width:200px;height:120px;">
+      <h1>Chocolate Cake</h1>
+      <p>700 ETB</p>
+      <button onclick="addToCart('Chocolate Cake',700)">Add to Cart</button>
+    </div>
+
+    <div class="menu-card" data-category="Fast Food">
+      <img src="image/pasta.jpeg">
+      <h1>Pasta</h1>
+      <p>100 ETB</p>
+      <button onclick="addToCart('Pasta',100)">Add to Cart</button>
+    </div>
+
+  </div>
+</section>
+
+
+</section>
+<section class="quick-cart">
+   <p>🛒<span id="cart-count">0</span> items in cart</p> 
+   <a href="cart.html" class="view-cart-btn">View Cart</a></section>
+   <footer class="footer">
+  <div class="footer-container">
+    <div class="footer-about">
+      <h2>Adey Delivery</h2>
+      <p>Order your favorite meals from local restaurants and get them delivered to your doorstep quickly and safely.</p>
+    </div>
+    <div class="footer-nav">
+      <h3>Navigation</h3>
+      <ul>
+         <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="checkout.html">Checkout</a></li>
+      
+      </ul>
+    </div>
+<div class="footer-contact">
+      <h3>Contact Us</h3>
+      <p>setgorge, bahirdar, Ethiopia</p>
+      <p>Phone: +251 98 281 7145 | +251 92 025 0474</p>
+      <p>Email: <a href="mailto:info@adeydelivery.com">info@adeydelivery.com</a></p>
+    </div>
+<div class="footer-bottom">
+    <p>&copy; 2025 Adey Delivery. All rights reserved.</p>
+  </div>
+</footer>
+   <div id="toast" class="toast">Item added to cart</div>
+
+   </body>
+</html>

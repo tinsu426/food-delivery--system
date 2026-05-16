@@ -1,0 +1,251 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Checkout | ADEY DELIVERY</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="checkout.js" defer></script>
+  <script src="api.js" defer></script>
+</head>
+<body>
+
+<div class="nav"> 
+    <div class="logo">
+    <a href="index.html"><img src="image/ADEYY.jpg" alt="website logo" > </a>
+
+</div>
+    <div class="nav-link">
+    <ul class="unorder">
+        <li><a href="index.html">Home</a></li>
+      <li><a href="menu.html">Menu</a></li>  
+      <li><a href="cart.html">Cart</a></li>
+      <li><a href="checkout.html">Checkout</a></li>  
+    </ul>
+    <div class="button ">
+        <ul>
+      <li><a href="login.html">Login</a></li>  
+      <li> <a href="register.html">Register</a></li>  <!-- FIXED: added .html -->
+      </ul>
+    </ul>
+    </div>
+</div>
+</div>
+
+<!-- CHECKOUT PAGE -->
+<section class="checkout-page">
+  <h1>Checkout</h1>
+  
+  <div class="checkout-container">
+    
+    <!-- LEFT COLUMN: ORDER SUMMARY -->
+    <div class="order-summary-section">
+      <h2>Order Summary</h2>
+      <div id="checkout-items" class="checkout-items">
+        <!-- Items will be loaded by JavaScript -->
+      </div>
+      
+      <div class="price-breakdown">
+        <div class="price-row">
+          <span>Subtotal</span>
+          <span id="subtotal">0 ETB</span>
+        </div>
+        <div class="price-row">
+          <span>Delivery Fee</span>
+          <span>50 ETB</span>
+        </div>
+        <div class="price-row total">
+          <span>Total Amount</span>
+          <span id="total-amount">0 ETB</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN: CHECKOUT FORM -->
+    <div class="checkout-form-section">
+      <form id="checkout-form" class="checkout-form">
+        
+        <!-- Delivery Information -->
+        <div class="form-section">
+          <h3>Delivery Information</h3>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="full-name">Full Name *</label>
+              <input type="text" id="full-name" name="full-name" required>
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number *</label>
+              <input type="tel" id="phone" name="phone" required pattern="[0-9]{10}">
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email">
+          </div>
+          
+          <div class="form-group">
+            <label for="address">Delivery Address *</label>
+            <textarea id="address" name="address" rows="3" required></textarea>
+            <small>Include landmarks for easy delivery</small>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="city">City *</label>
+              <select id="city" name="city" required>
+                <option value="">Select City</option>
+                <option value="bahirdar">Bahirdar</option>
+                <option value="addis">Addis Ababa</option>
+                <option value="gondar">Gondar</option>
+                <option value="mekelle">Mekelle</option>
+                <option value="hawassa">Hawassa</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="zone">Zone/Subcity</label>
+              <input type="text" id="zone" name="zone">
+            </div>
+          </div>
+        </div>
+
+        <!-- Delivery Time -->
+        <div class="form-section">
+          <h3>Delivery Time</h3>
+          <div class="delivery-time-options">
+            <label class="time-option">
+              <input type="radio" name="delivery-time" value="asap" checked>
+              <span>ASAP (45-60 minutes)</span>
+            </label>
+            <label class="time-option">
+              <input type="radio" name="delivery-time" value="schedule">
+              <span>Schedule Delivery</span>
+            </label>
+          </div>
+          
+          <div id="schedule-time" class="schedule-time" style="display: none;">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="delivery-date">Date</label>
+                <input type="date" id="delivery-date" name="delivery-date">
+              </div>
+              <div class="form-group">
+                <label for="delivery-time-select">Time</label>
+                <select id="delivery-time-select" name="delivery-time-select">
+                  <option value="10:00">10:00 AM</option>
+                  <option value="12:00">12:00 PM</option>
+                  <option value="14:00">2:00 PM</option>
+                  <option value="16:00">4:00 PM</option>
+                  <option value="18:00">6:00 PM</option>
+                  <option value="20:00">8:00 PM</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Payment Method -->
+        <div class="form-section">
+          <h3>Payment Method</h3>
+          <div class="payment-methods">
+            <label class="payment-option">
+              <input type="radio" name="payment-method" value="cash" checked>
+              <span>Cash on Delivery</span>
+              <span class="payment-icon">💵</span>
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="payment-method" value="card">
+              <span>Credit/Debit Card</span>
+              <span class="payment-icon">💳</span>
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="payment-method" value="telebirr">
+              <span>Telebirr</span>
+              <span class="payment-icon">📱</span>
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="payment-method" value="cbe">
+              <span>CBE Birr</span>
+              <span class="payment-icon">🏦</span>
+            </label>
+          </div>
+          
+          <!-- Card Details (hidden by default) -->
+          <div id="card-details" class="card-details" style="display: none;">
+            <div class="form-group">
+              <label for="card-number">Card Number</label>
+              <input type="text" id="card-number" name="card-number" placeholder="1234 5678 9012 3456">
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="expiry-date">Expiry Date</label>
+                <input type="text" id="expiry-date" name="expiry-date" placeholder="MM/YY">
+              </div>
+              <div class="form-group">
+                <label for="cvv">CVV</label>
+                <input type="text" id="cvv" name="cvv" placeholder="123">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Special Instructions -->
+        <div class="form-section">
+          <h3>Special Instructions</h3>
+          <div class="form-group">
+            <textarea id="instructions" name="instructions" rows="3" placeholder="Any special instructions for delivery or preparation..."></textarea>
+          </div>
+        </div>
+
+        <!-- Terms and Conditions -->
+        <div class="form-section">
+          <label class="terms-checkbox">
+            <input type="checkbox" id="terms" name="terms" required>
+            <span>I agree to the <a href="terms.html">Terms and Conditions</a> and confirm that my delivery information is correct.</span>
+          </label>
+        </div>
+
+        <!-- Buttons -->
+        <div class="form-buttons">
+          <button type="submit" class="submit-order-btn">Place Order</button>
+          <a href="cart.html" class="back-to-cart-btn">Back to Cart</a>
+        </div>
+
+      </form>
+    </div>
+
+  </div>
+</section>
+
+<!-- ORDER CONFIRMATION MODAL -->
+<div id="confirmation-modal" class="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>🎉 Order Confirmed!</h2>
+      <button class="close-modal">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="order-success">
+        <div class="success-icon">✓</div>
+        <h3>Thank you for your order!</h3>
+        <p id="order-details">Your order has been received and is being processed.</p>
+        <div class="order-info">
+          <p><strong>Order ID:</strong> <span id="order-id">ADY-</span></p>
+          <p><strong>Estimated Delivery:</strong> <span id="delivery-estimate">45-60 minutes</span></p>
+          <p><strong>Total Amount:</strong> <span id="order-total">0 ETB</span></p>
+        </div>
+        <p class="confirmation-text">You will receive a confirmation call within 10 minutes.</p>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <a href="index.html" class="home-btn">Back to Home</a>
+      <a href="menu.html" class="order-more-btn">Order More</a>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
